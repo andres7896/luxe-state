@@ -1,5 +1,6 @@
-import { MapPin, Heart, Bed, Bath, Square } from"lucide-react";
-import { Property } from"@/data/properties";
+import { MapPin, Bed, Bath, Square } from "lucide-react";
+import type { Property } from "@/lib/supabase/types";
+import { FavoriteButton } from "./FavoriteButton";
 
 interface FeaturedCardProps {
  property: Property;
@@ -21,9 +22,12 @@ export function FeaturedCard({ property }: FeaturedCardProps) {
  </div>
  )}
  
- <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-nordic-dark hover:bg-mosque hover:text-white transition-all">
- <Heart className="w-5 h-5" />
- </button>
+ <FavoriteButton
+   propertyId={property.id}
+   initialIsFeatured={property.isFeatured}
+   className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-nordic-dark hover:bg-mosque hover:text-white transition-all z-10"
+   iconClassName="w-5 h-5"
+ />
  <div className="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
  </div>
  

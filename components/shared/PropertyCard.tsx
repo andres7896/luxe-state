@@ -1,5 +1,6 @@
-import { Heart, Bed, Bath, Square } from"lucide-react";
-import { Property } from"@/data/properties";
+import { Bed, Bath, Square } from "lucide-react";
+import type { Property } from "@/lib/supabase/types";
+import { FavoriteButton } from "./FavoriteButton";
 
 interface PropertyCardProps {
  property: Property;
@@ -14,9 +15,12 @@ export function PropertyCard({ property }: PropertyCardProps) {
  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
  src={property.imageUrl}
  />
- <button className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark">
- <Heart className="w-4 h-4" />
- </button>
+ <FavoriteButton
+  propertyId={property.id}
+  initialIsFeatured={property.isFeatured}
+  className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark"
+  iconClassName="w-4 h-4"
+ />
  <div 
  className={`absolute bottom-3 left-3 text-white text-xs font-bold px-2 py-1 rounded ${
  property.type ==="Sale" ?"bg-nordic-dark/90" :"bg-mosque/90"

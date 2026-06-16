@@ -1,0 +1,77 @@
+import { createClient } from "./server";
+import { mapRowToProperty, type Property } from "./types";
+
+const PAGE_SIZE = 6;
+
+interface GetPropertiesOptions {
+  page?: number;
+  pageSize?: number;
+  featured?: boolean;
+}
+
+interface PaginatedResult {
+  properties: Property[];
+  totalCount: number;
+  totalPages: number;
+  currentPage: number;
+}
+
+/**
+ * Fetches paginated properties from Supabase.
+ * Uses server-side client (SSR) — call only from Server Components or Route Handlers.
+ */
+export async function getProperties(
+  options: GetPropertiesOptions = {}
+): Promise<PaginatedResult> {
+  const { page = 1, pageSize = PAGE_SIZE, featured } = options;
+  const supabase = await createClient();
+
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
+
+  let query = supabase
+    .from("properties")
+    .select("*", { count: "exact" })
+    .order("created_at", { ascending: false });
+
+  if (typeof featured === "boolean") {
+    query = query.eq("is_featured", featured);
+  }
+
+  const { data, error, count } = await query.range(from, to);
+
+  if (error) {
+    console.error("[getProperties] Supabase error:", error.message);
+    return { properties: [], totalCount: 0, totalPages: 0, currentPage: page };
+  }
+
+  const totalCount = count ?? 0;
+  const totalPages = Math.ceil(totalCount / pageSize);
+
+  return {
+    properties: (data ?? []).map(mapRowToProperty),
+    totalCount,
+    totalPages,
+    currentPage: page,
+  };
+}
+
+/**
+ * Fetches all featured properties (no pagination).
+ */
+export async function getFeaturedProperties(): Promise<Property[]> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("properties")
+    .select("*")
+    .eq("is_featured", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("[getFeaturedProperties] Supabase error:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(mapRowToProperty);
+}
