@@ -1,4 +1,5 @@
 import { Bed, Bath, Square } from "lucide-react";
+import Link from "next/link";
 import type { Property } from "@/lib/supabase/types";
 import { FavoriteButton } from "./FavoriteButton";
 
@@ -10,15 +11,17 @@ export function PropertyCard({ property }: PropertyCardProps) {
  return (
  <article className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col">
  <div className="relative aspect-[4/3] overflow-hidden">
+ <Link href={`/properties/${property.slug}`} className="block w-full h-full">
  <img
  alt={property.imageAlt}
  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
  src={property.imageUrl}
  />
+ </Link>
  <FavoriteButton
   propertyId={property.id}
   initialIsFeatured={property.isFeatured}
-  className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark"
+  className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark z-10"
   iconClassName="w-4 h-4"
  />
  <div 
@@ -31,6 +34,8 @@ export function PropertyCard({ property }: PropertyCardProps) {
  </div>
  
  <div className="p-4 flex flex-col flex-grow">
+ <div className="flex-grow">
+ <Link href={`/properties/${property.slug}`} className="block group-hover:text-mosque transition-colors">
  <div className="flex justify-between items-baseline mb-2">
  <h3 className="font-bold text-lg text-nordic-dark">
  {property.price}
@@ -41,6 +46,8 @@ export function PropertyCard({ property }: PropertyCardProps) {
  {property.title}
  </h4>
  <p className="text-nordic-muted text-xs mb-4">{property.location}</p>
+ </Link>
+ </div>
  
  <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
  <div className="flex items-center gap-1 text-nordic-muted text-xs">

@@ -95,7 +95,7 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
       )
     `)
     .eq("slug", slug)
-    .single();
+    .single() as any;
 
   if (error) {
     console.error(`[getPropertyBySlug] Supabase error for slug ${slug}:`, error.message);

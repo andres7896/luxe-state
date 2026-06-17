@@ -7,9 +7,9 @@ export async function toggleFeaturedAction(propertyId: string) {
   const supabase = await createClient();
 
   // Call the secure RPC function to toggle the featured status
-  const { error } = await supabase.rpc("toggle_property_featured", {
+  const { error } = await supabase.rpc("toggle_property_featured" as any, {
     p_property_id: propertyId,
-  });
+  } as any);
 
   if (error) {
     console.error("[toggleFeaturedAction] Error toggling property:", error.message);

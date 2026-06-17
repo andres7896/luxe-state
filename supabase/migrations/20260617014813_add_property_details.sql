@@ -1,3 +1,10 @@
+-- Clean up duplicate properties (if any exist) keeping only the first one inserted
+DELETE FROM public.properties p1
+USING public.properties p2
+WHERE p1.id > p2.id
+  AND p1.title = p2.title
+  AND p1.location = p2.location;
+
 ALTER TABLE public.properties 
   ADD COLUMN IF NOT EXISTS slug text UNIQUE,
   ADD COLUMN IF NOT EXISTS lat numeric(10,6),

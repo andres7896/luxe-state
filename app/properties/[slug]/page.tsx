@@ -5,6 +5,7 @@ import Link from "next/link";
 import MapLoader from "@/components/MapLoader";
 import { getPropertyBySlug } from "@/lib/supabase/queries";
 import PropertyGallery from "@/components/PropertyGallery";
+import { Navbar } from "@/components/layout/Navbar";
 
 interface PropertyPageProps {
   params: Promise<{ slug: string }>;
@@ -37,34 +38,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
 
   return (
     <div className="bg-clear-day text-nordic selection:bg-mosque/20 min-h-screen pb-12">
-      <nav className="sticky top-0 z-50 bg-clear-day border-b border-mosque/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20 items-center">
-            <Link href="/" className="flex-shrink-0 flex items-center gap-2">
-              <span className="material-symbols-outlined text-mosque text-3xl font-bold">villa</span>
-              <span className="font-bold text-xl tracking-tight text-nordic">LuxeEstate</span>
-            </Link>
-            <div className="hidden md:flex items-center space-x-10">
-              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="/">
-                Home
-              </Link>
-              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">Buy</Link>
-              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">Rent</Link>
-              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">Sell</Link>
-            </div>
-            <div className="flex items-center gap-2">
-              <button className="p-2 text-nordic hover:text-mosque transition-colors">
-                <span className="material-symbols-outlined">search</span>
-              </button>
-              <button className="ml-2 flex items-center gap-2 p-1 rounded-full hover:bg-mosque/5 transition-colors">
-                <div className="w-9 h-9 rounded-full bg-mosque/10 overflow-hidden border border-mosque/20 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-mosque/70">person</span>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
