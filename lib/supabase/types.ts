@@ -24,6 +24,9 @@ export interface Database {
           type: "Sale" | "Rent";
           tags: string[];
           is_featured: boolean;
+          slug: string | null;
+          lat: number | null;
+          lng: number | null;
           created_at: string;
         };
         Insert: {
@@ -40,13 +43,42 @@ export interface Database {
           type: "Sale" | "Rent";
           tags?: string[];
           is_featured?: boolean;
+          slug?: string | null;
+          lat?: number | null;
+          lng?: number | null;
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["properties"]["Insert"]>;
       };
+      property_images: {
+        Row: {
+          id: string;
+          property_id: string;
+          image_url: string;
+          image_alt: string;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          property_id: string;
+          image_url: string;
+          image_alt?: string;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["property_images"]["Insert"]>;
+      };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      toggle_property_featured: {
+        Args: {
+          p_property_id: string;
+        };
+        Returns: void;
+      };
+    };
     Enums: Record<string, never>;
   };
 }
@@ -70,7 +102,19 @@ export interface Property {
   type: "Sale" | "Rent";
   tags: string[];
   isFeatured: boolean;
+  slug: string | null;
+  lat: number | null;
+  lng: number | null;
   createdAt: string;
+  images?: PropertyImage[];
+}
+
+export interface PropertyImage {
+  id: string;
+  propertyId: string;
+  imageUrl: string;
+  imageAlt: string;
+  sortOrder: number;
 }
 
 export function mapRowToProperty(row: PropertyRow): Property {
@@ -88,6 +132,9 @@ export function mapRowToProperty(row: PropertyRow): Property {
     type: row.type,
     tags: row.tags ?? [],
     isFeatured: row.is_featured,
+    slug: row.slug,
+    lat: row.lat,
+    lng: row.lng,
     createdAt: row.created_at,
   };
 }

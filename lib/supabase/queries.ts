@@ -75,3 +75,43 @@ export async function getFeaturedProperties(): Promise<Property[]> {
 
   return (data ?? []).map(mapRowToProperty);
 }
+
+/**
+ * Fetches a single property by its slug, including its images.
+ */
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("properties")
+    .select(`
+      *,
+      property_images (
+        id,
+        property_id,
+        image_url,
+        image_alt,
+        sort_order
+      )
+    `)
+    .eq("slug", slug)
+    .single();
+
+  if (error) {
+    console.error(`[getPropertyBySlug] Supabase error for slug ${slug}:`, error.message);
+    return null;
+  }
+
+  if (!data) return null;
+
+  const property = mapRowToProperty(data);
+  property.images = data.property_images?.map((img: any) => ({
+    id: img.id,
+    propertyId: img.property_id,
+    imageUrl: img.image_url,
+    imageAlt: img.image_alt,
+    sortOrder: img.sort_order,
+  })).sort((a: any, b: any) => a.sortOrder - b.sortOrder) || [];
+
+  return property;
+}
