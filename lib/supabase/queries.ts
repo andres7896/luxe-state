@@ -7,6 +7,10 @@ interface GetPropertiesOptions {
   page?: number;
   pageSize?: number;
   featured?: boolean;
+  location?: string;
+  type?: string;
+  minBeds?: number;
+  minBaths?: number;
 }
 
 interface PaginatedResult {
@@ -23,7 +27,7 @@ interface PaginatedResult {
 export async function getProperties(
   options: GetPropertiesOptions = {}
 ): Promise<PaginatedResult> {
-  const { page = 1, pageSize = PAGE_SIZE, featured } = options;
+  const { page = 1, pageSize = PAGE_SIZE, featured, location, type, minBeds, minBaths } = options;
   const supabase = await createClient();
 
   const from = (page - 1) * pageSize;
@@ -36,6 +40,22 @@ export async function getProperties(
 
   if (typeof featured === "boolean") {
     query = query.eq("is_featured", featured);
+  }
+  
+  if (location) {
+    query = query.ilike("location", `%${location}%`);
+  }
+  
+  if (type && type !== "All") {
+    query = query.eq("type", type);
+  }
+  
+  if (minBeds) {
+    query = query.gte("beds", minBeds);
+  }
+  
+  if (minBaths) {
+    query = query.gte("baths", minBaths);
   }
 
   const { data, error, count } = await query.range(from, to);

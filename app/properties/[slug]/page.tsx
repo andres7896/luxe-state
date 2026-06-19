@@ -37,10 +37,10 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
   }
 
   return (
-    <div className="bg-clear-day text-nordic selection:bg-mosque/20 min-h-screen pb-12">
+    <div className="bg-clear-day text-nordic selection:bg-mosque/20 min-h-screen flex flex-col">
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
           <div className="lg:col-span-8 space-y-4">
             <PropertyGallery 
@@ -185,7 +185,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
         </div>
       </main>
       
-      <footer className="bg-white border-t border-slate-200 mt-12 py-12">
+      <footer className="bg-white border-t border-slate-200 mt-auto py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-sm text-nordic/50">
             © 2023 LuxeEstate Inc. All rights reserved.

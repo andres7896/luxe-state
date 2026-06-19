@@ -40,22 +40,22 @@ export default function PropertyGallery({ images, mainImageUrl, mainImageAlt }: 
       </div>
       
       {allImages.length > 1 && (
-        <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-2 snap-x">
+        <div className="flex gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] pb-4 pt-1 snap-x snap-mandatory">
           {allImages.map((img) => (
             <div 
               key={img.id}
               onClick={() => setActiveImage(img)}
-              className={`flex-none w-48 aspect-[4/3] relative rounded-lg overflow-hidden cursor-pointer snap-start transition-all ${
+              className={`flex-none w-32 md:w-48 aspect-[4/3] relative rounded-lg overflow-hidden cursor-pointer snap-center transition-all ${
                 activeImage.id === img.id 
                   ? "ring-2 ring-mosque ring-offset-2 ring-offset-clear-day" 
-                  : "opacity-70 hover:opacity-100"
+                  : "opacity-60 hover:opacity-100"
               }`}
             >
               <Image
                 src={img.imageUrl}
                 alt={img.imageAlt || "Property thumbnail"}
                 fill
-                sizes="192px"
+                sizes="(max-width: 768px) 128px, 192px"
                 className="object-cover"
               />
             </div>
