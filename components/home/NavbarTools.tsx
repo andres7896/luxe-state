@@ -1,7 +1,41 @@
-import { Search, SlidersHorizontal } from"lucide-react";
+"use client";
+
+import { Search, SlidersHorizontal } from "lucide-react";
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FilterModal } from "./FilterModal";
 
 export function NavbarTools() {
- return (
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [searchValue, setSearchValue] = useState(searchParams.get("location") || "");
+
+  const handleSearch = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (searchValue) {
+      params.set("location", searchValue);
+    } else {
+      params.delete("location");
+    }
+    params.set("page", "1");
+    router.push(`/?${params.toString()}`);
+  };
+
+  const handleStyleClick = (style: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (style === "All") {
+      params.delete("style");
+    } else {
+      params.set("style", style);
+    }
+    params.set("page", "1");
+    router.push(`/?${params.toString()}`);
+  };
+
+  const currentStyle = searchParams.get("style") || "All";
+
+  return (
  <section className="py-12 md:py-16">
  <div className="max-w-3xl mx-auto text-center space-y-8">
  <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark leading-tight">
@@ -21,34 +55,54 @@ export function NavbarTools() {
  className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white :bg-white/10 transition-all text-lg outline-none"
  placeholder="Search by city, neighborhood, or address..."
  type="text"
+ value={searchValue}
+ onChange={(e) => setSearchValue(e.target.value)}
+ onKeyDown={(e) => e.key === "Enter" && handleSearch()}
  />
- <button className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
+ <button 
+ onClick={handleSearch}
+ className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
  Search
  </button>
  </div>
  
  <div className="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-2 px-4 -mx-4 scrollbar-hide">
- <button className="whitespace-nowrap px-5 py-2 rounded-full bg-nordic-dark text-white text-sm font-medium shadow-lg shadow-nordic-dark/10 transition-transform hover:-translate-y-0.5">
+ <button 
+ onClick={() => handleStyleClick("All")}
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "All" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  All
  </button>
- <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+ <button 
+ onClick={() => handleStyleClick("House")}
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "House" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  House
  </button>
- <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+ <button 
+ onClick={() => handleStyleClick("Apartment")}
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "Apartment" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  Apartment
  </button>
- <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+ <button 
+ onClick={() => handleStyleClick("Villa")}
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "Villa" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  Villa
  </button>
- <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+ <button 
+ onClick={() => handleStyleClick("Penthouse")}
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "Penthouse" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  Penthouse
  </button>
  <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
- <button className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 :bg-white/5 transition-colors">
+ <button 
+ onClick={() => setIsFilterModalOpen(true)}
+ className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors">
  <SlidersHorizontal className="w-4 h-4" /> Filters
  </button>
  </div>
  </div>
+ 
+ {isFilterModalOpen && <FilterModal onClose={() => setIsFilterModalOpen(false)} />}
+
  </section>
  );
 }

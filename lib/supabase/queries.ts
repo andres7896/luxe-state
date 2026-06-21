@@ -9,8 +9,12 @@ interface GetPropertiesOptions {
   featured?: boolean;
   location?: string;
   type?: string;
+  style?: string;
+  minPrice?: number;
+  maxPrice?: number;
   minBeds?: number;
   minBaths?: number;
+  amenities?: string[];
 }
 
 interface PaginatedResult {
@@ -27,7 +31,7 @@ interface PaginatedResult {
 export async function getProperties(
   options: GetPropertiesOptions = {}
 ): Promise<PaginatedResult> {
-  const { page = 1, pageSize = PAGE_SIZE, featured, location, type, minBeds, minBaths } = options;
+  const { page = 1, pageSize = PAGE_SIZE, featured, location, type, style, minPrice, maxPrice, minBeds, minBaths, amenities } = options;
   const supabase = await createClient();
 
   const from = (page - 1) * pageSize;
@@ -43,11 +47,23 @@ export async function getProperties(
   }
   
   if (location) {
-    query = query.ilike("location", `%${location}%`);
+    query = query.or(`location.ilike.%${location}%,title.ilike.%${location}%`);
   }
   
   if (type && type !== "All") {
     query = query.eq("type", type);
+  }
+
+  if (style && style !== "Any Type") {
+    query = query.eq("property_style", style);
+  }
+
+  if (minPrice) {
+    query = query.gte("price_numeric", minPrice);
+  }
+
+  if (maxPrice) {
+    query = query.lte("price_numeric", maxPrice);
   }
   
   if (minBeds) {
@@ -56,6 +72,10 @@ export async function getProperties(
   
   if (minBaths) {
     query = query.gte("baths", minBaths);
+  }
+
+  if (amenities && amenities.length > 0) {
+    query = query.contains("tags", amenities);
   }
 
   const { data, error, count } = await query.range(from, to);
