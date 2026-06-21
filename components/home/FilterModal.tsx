@@ -115,11 +115,42 @@ export function FilterModal({ onClose }: FilterModalProps) {
               </div>
               
               <div className="relative h-12 flex items-center mb-6 px-2">
-                <div className="absolute w-full h-1 bg-gray-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-mosque w-1/3 ml-[20%]"></div>
+                <div className="absolute w-full h-1 bg-gray-200 rounded-full overflow-hidden top-1/2 -translate-y-1/2">
+                  <div 
+                    className="h-full bg-mosque absolute" 
+                    style={{ 
+                      left: `${Math.min(100, Math.max(0, (parseInt(minPrice || '0') / 20000000) * 100))}%`, 
+                      right: `${100 - Math.min(100, Math.max(0, (parseInt(maxPrice || '20000000') / 20000000) * 100))}%` 
+                    }}
+                  ></div>
                 </div>
-                <div className="absolute left-[20%] w-6 h-6 bg-white border-2 border-mosque rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform -ml-3 z-10"></div>
-                <div className="absolute left-[53%] w-6 h-6 bg-white border-2 border-mosque rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform -ml-3 z-10"></div>
+                
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="20000000" 
+                  step="50000"
+                  value={minPrice} 
+                  onChange={(e) => {
+                    const val = parseInt(e.target.value);
+                    const maxVal = parseInt(maxPrice) || 20000000;
+                    setMinPrice(Math.min(val, maxVal - 50000).toString());
+                  }}
+                  className="absolute w-full h-1 top-1/2 -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-mosque [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:hover:scale-110 [&::-webkit-slider-thumb]:transition-transform"
+                />
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="20000000" 
+                  step="50000"
+                  value={maxPrice} 
+                  onChange={(e) => {
+                    const val = parseInt(e.target.value);
+                    const minVal = parseInt(minPrice) || 0;
+                    setMaxPrice(Math.max(val, minVal + 50000).toString());
+                  }}
+                  className="absolute w-full h-1 top-1/2 -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-mosque [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:hover:scale-110 [&::-webkit-slider-thumb]:transition-transform"
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-4">

@@ -37,12 +37,14 @@ export default async function Home({ searchParams }: HomeProps) {
       getFeaturedProperties(),
     ]);
 
+  const hasFilters = Boolean(location || style || minPrice || maxPrice || beds || baths || amenities);
+
   return (
     <>
       <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <NavbarTools />
-        <FeaturedCollections properties={featuredProperties} />
+        {!hasFilters && <FeaturedCollections properties={featuredProperties} />}
         <NewInMarket
           properties={properties}
           totalPages={totalPages}

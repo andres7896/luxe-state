@@ -31,14 +31,11 @@ export function Navbar() {
  </div>
  
  <div className="flex items-center space-x-6">
- <button className="text-nordic-dark hover:text-mosque :text-white transition-colors">
- <Search className="w-6 h-6" />
- </button>
- <button className="text-nordic-dark hover:text-mosque :text-white transition-colors relative">
+ <button className="text-nordic-dark hover:text-mosque cursor-pointer :text-white transition-colors relative">
  <Bell className="w-6 h-6" />
  <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light"></span>
  </button>
- <button className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 ml-2">
+ <button className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 ml-2 cursor-pointer">
  <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all">
  {/* Using a placeholder image similar to the HTML */}
  <img

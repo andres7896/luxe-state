@@ -61,7 +61,7 @@ export function NavbarTools() {
  />
  <button 
  onClick={handleSearch}
- className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
+ className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20 cursor-pointer">
  Search
  </button>
  </div>
@@ -69,33 +69,33 @@ export function NavbarTools() {
  <div className="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-2 px-4 -mx-4 scrollbar-hide">
  <button 
  onClick={() => handleStyleClick("All")}
- className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "All" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${currentStyle === "All" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  All
  </button>
  <button 
  onClick={() => handleStyleClick("House")}
- className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "House" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${currentStyle === "House" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  House
  </button>
  <button 
  onClick={() => handleStyleClick("Apartment")}
- className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "Apartment" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${currentStyle === "Apartment" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  Apartment
  </button>
  <button 
  onClick={() => handleStyleClick("Villa")}
- className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "Villa" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${currentStyle === "Villa" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  Villa
  </button>
  <button 
  onClick={() => handleStyleClick("Penthouse")}
- className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${currentStyle === "Penthouse" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
+ className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${currentStyle === "Penthouse" ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10" : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"}`}>
  Penthouse
  </button>
  <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
  <button 
  onClick={() => setIsFilterModalOpen(true)}
- className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors">
+ className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors cursor-pointer">
  <SlidersHorizontal className="w-4 h-4" /> Filters
  </button>
  </div>

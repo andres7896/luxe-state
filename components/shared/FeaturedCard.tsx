@@ -9,8 +9,8 @@ interface FeaturedCardProps {
 
 export function FeaturedCard({ property }: FeaturedCardProps) {
   return (
-    <div className="group relative rounded-xl overflow-hidden shadow-soft bg-white cursor-pointer flex flex-col">
-      <div className="aspect-[4/3] w-full overflow-hidden relative">
+    <div className="group relative rounded-xl overflow-hidden shadow-soft bg-white flex flex-col">
+      <div className="h-64 sm:h-80 md:h-96 lg:h-[450px] w-full overflow-hidden relative">
         <Link href={`/properties/${property.slug}`} className="block w-full h-full">
           <img
             alt={property.imageAlt}

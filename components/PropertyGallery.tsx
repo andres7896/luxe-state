@@ -12,8 +12,8 @@ interface PropertyGalleryProps {
 
 export default function PropertyGallery({ images, mainImageUrl, mainImageAlt }: PropertyGalleryProps) {
   // Fallback to the main image if images array is empty or undefined
-  const allImages = images && images.length > 0 
-    ? images 
+  const allImages = images && images.length > 0
+    ? images
     : [{ id: "main", propertyId: "", imageUrl: mainImageUrl, imageAlt: mainImageAlt, sortOrder: 0 }];
 
   const [activeImage, setActiveImage] = useState(allImages[0]);
@@ -38,18 +38,17 @@ export default function PropertyGallery({ images, mainImageUrl, mainImageAlt }: 
           View All Photos
         </button>
       </div>
-      
+
       {allImages.length > 1 && (
-        <div className="flex gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] pb-4 pt-1 snap-x snap-mandatory">
+        <div className="flex gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] p-2 snap-x snap-mandatory">
           {allImages.map((img) => (
-            <div 
+            <div
               key={img.id}
               onClick={() => setActiveImage(img)}
-              className={`flex-none w-32 md:w-48 aspect-[4/3] relative rounded-lg overflow-hidden cursor-pointer snap-center transition-all ${
-                activeImage.id === img.id 
-                  ? "ring-2 ring-mosque ring-offset-2 ring-offset-clear-day" 
+              className={`flex-none w-32 md:w-48 aspect-[4/3] relative rounded-lg overflow-hidden cursor-pointer snap-center transition-all ${activeImage.id === img.id
+                  ? "ring-2 ring-mosque ring-offset-2 ring-offset-clear-day"
                   : "opacity-60 hover:opacity-100"
-              }`}
+                }`}
             >
               <Image
                 src={img.imageUrl}
