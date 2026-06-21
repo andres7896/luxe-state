@@ -59,7 +59,7 @@ export function FeaturedCard({ property }: FeaturedCardProps) {
             <Bath className="w-5 h-5" /> {property.baths} Baths
           </div>
           <div className="flex items-center gap-2 text-nordic-muted text-sm">
-            <Square className="w-5 h-5" /> {property.sizeSqM.toLocaleString()} m²
+            <Square className="w-5 h-5" /> {property.sizeSqM.toLocaleString('en-US')} m²
           </div>
         </div>
       </div>
