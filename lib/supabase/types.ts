@@ -28,6 +28,7 @@ export interface Database {
           lat: number | null;
           lng: number | null;
           created_at: string;
+          translations: Json | null;
         };
         Insert: {
           id?: string;
@@ -47,6 +48,7 @@ export interface Database {
           lat?: number | null;
           lng?: number | null;
           created_at?: string;
+          translations?: Json | null;
         };
         Update: Partial<Database["public"]["Tables"]["properties"]["Insert"]>;
       };
@@ -87,6 +89,14 @@ export interface Database {
 export type PropertyRow =
   Database["public"]["Tables"]["properties"]["Row"];
 
+// Translation structure for dynamic property content
+export interface PropertyTranslations {
+  [locale: string]: {
+    title?: string;
+    location?: string;
+  };
+}
+
 // Mapped type for use in components (camelCase, matching existing interface)
 export interface Property {
   id: string;
@@ -106,6 +116,7 @@ export interface Property {
   lat: number | null;
   lng: number | null;
   createdAt: string;
+  translations: PropertyTranslations | null;
   images?: PropertyImage[];
 }
 
@@ -136,5 +147,26 @@ export function mapRowToProperty(row: PropertyRow): Property {
     lat: row.lat,
     lng: row.lng,
     createdAt: row.created_at,
+    translations: row.translations as PropertyTranslations | null,
+  };
+}
+
+/**
+ * Returns the localized title and location for a property.
+ * Falls back to the base fields (Spanish) if no translation exists for the locale.
+ */
+export function localizeProperty(
+  property: Property,
+  locale: string
+): { title: string; location: string } {
+  // Base language (es) uses the original fields
+  if (locale === 'es' || !property.translations) {
+    return { title: property.title, location: property.location };
+  }
+
+  const t = property.translations[locale];
+  return {
+    title: t?.title || property.title,
+    location: t?.location || property.location,
   };
 }

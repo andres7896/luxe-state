@@ -3,6 +3,7 @@
 import { X, MapPin, ChevronDown, Minus, Plus, Waves, Dumbbell, CarFront, Snowflake, Wifi, SunMedium, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslation } from "@/i18n/I18nProvider";
 
 interface FilterModalProps {
   onClose: () => void;
@@ -11,6 +12,7 @@ interface FilterModalProps {
 export function FilterModal({ onClose }: FilterModalProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useTranslation();
 
   // Initialize state from URL if present
   const [location, setLocation] = useState(searchParams.get("location") || "");
@@ -83,7 +85,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
         <main className="pointer-events-auto relative w-full max-w-2xl bg-white text-gray-800 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
           {/* Header */}
           <header className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-white sticky top-0 z-30">
-            <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Filters</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{t('filters.title')}</h1>
             <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500">
               <X className="w-5 h-5" />
             </button>
@@ -94,12 +96,12 @@ export function FilterModal({ onClose }: FilterModalProps) {
             
             {/* Section 1: Location */}
             <section>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Location</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">{t('filters.location')}</label>
               <div className="relative group">
                 <MapPin className="absolute left-4 top-3.5 w-5 h-5 text-gray-400 group-focus-within:text-mosque transition-colors" />
                 <input 
                   className="w-full pl-12 pr-4 py-3 bg-[#f5f8f6] border-0 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-mosque focus:bg-white transition-all shadow-sm" 
-                  placeholder="City, neighborhood, or address" 
+                  placeholder={t('filters.locationPlaceholder')} 
                   type="text" 
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
@@ -110,7 +112,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
             {/* Section 2: Price Range */}
             <section>
               <div className="flex justify-between items-end mb-4">
-                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Price Range</label>
+                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('filters.priceRange')}</label>
                 <span className="text-sm font-medium text-mosque">{formatShortPrice(minPrice)} – {formatShortPrice(maxPrice)}</span>
               </div>
               
@@ -155,7 +157,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-[#f5f8f6] p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Min Price</label>
+                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{t('filters.minPrice')}</label>
                   <div className="flex items-center">
                     <span className="text-gray-400 mr-1">$</span>
                     <input 
@@ -167,7 +169,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
                   </div>
                 </div>
                 <div className="bg-[#f5f8f6] p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Max Price</label>
+                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{t('filters.maxPrice')}</label>
                   <div className="flex items-center">
                     <span className="text-gray-400 mr-1">$</span>
                     <input 
@@ -185,20 +187,20 @@ export function FilterModal({ onClose }: FilterModalProps) {
             <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Property Type */}
               <div className="space-y-3">
-                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Property Type</label>
+                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('filters.propertyType')}</label>
                 <div className="relative">
                   <select 
                     value={propertyType}
                     onChange={(e) => setPropertyType(e.target.value)}
                     className="w-full bg-[#f5f8f6] border-0 rounded-lg py-3 pl-4 pr-10 text-gray-900 appearance-none focus:ring-2 focus:ring-mosque cursor-pointer outline-none"
                   >
-                    <option>Any Type</option>
-                    <option>House</option>
-                    <option>Apartment</option>
-                    <option>Condo</option>
-                    <option>Townhouse</option>
-                    <option>Villa</option>
-                    <option>Penthouse</option>
+                    <option value="Any Type">{t('filters.anyType')}</option>
+                    <option value="House">{t('filters.house')}</option>
+                    <option value="Apartment">{t('filters.apartment')}</option>
+                    <option value="Condo">{t('filters.condo')}</option>
+                    <option value="Townhouse">{t('filters.townhouse')}</option>
+                    <option value="Villa">{t('filters.villa')}</option>
+                    <option value="Penthouse">{t('filters.penthouse')}</option>
                   </select>
                   <ChevronDown className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
                 </div>
@@ -208,7 +210,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
               <div className="space-y-4">
                 {/* Beds */}
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-gray-900">Bedrooms</span>
+                  <span className="text-sm font-medium text-gray-900">{t('filters.bedrooms')}</span>
                   <div className="flex items-center space-x-3 bg-[#f5f8f6] rounded-full p-1">
                     <button 
                       onClick={() => setBeds(Math.max(1, beds - 1))}
@@ -229,7 +231,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
 
                 {/* Baths */}
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-gray-900">Bathrooms</span>
+                  <span className="text-sm font-medium text-gray-900">{t('filters.bathrooms')}</span>
                   <div className="flex items-center space-x-3 bg-[#f5f8f6] rounded-full p-1">
                     <button 
                       onClick={() => setBaths(Math.max(1, baths - 1))}
@@ -252,12 +254,12 @@ export function FilterModal({ onClose }: FilterModalProps) {
 
             {/* Section 4: Amenities */}
             <section>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Amenities & Features</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">{t('filters.amenitiesFeatures')}</label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 
                 <AmenityToggle 
                   icon={<Waves className="w-5 h-5" />} 
-                  label="Swimming Pool" 
+                  label={t('filters.swimmingPool')} 
                   value="Pool"
                   selected={amenities.includes("Pool")}
                   onToggle={() => toggleAmenity("Pool")}
@@ -265,7 +267,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
                 
                 <AmenityToggle 
                   icon={<Dumbbell className="w-5 h-5" />} 
-                  label="Gym" 
+                  label={t('filters.gym')} 
                   value="Gym"
                   selected={amenities.includes("Gym")}
                   onToggle={() => toggleAmenity("Gym")}
@@ -273,7 +275,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
                 
                 <AmenityToggle 
                   icon={<CarFront className="w-5 h-5" />} 
-                  label="Parking" 
+                  label={t('filters.parking')} 
                   value="Parking"
                   selected={amenities.includes("Parking")}
                   onToggle={() => toggleAmenity("Parking")}
@@ -281,7 +283,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
                 
                 <AmenityToggle 
                   icon={<Snowflake className="w-5 h-5" />} 
-                  label="Air Conditioning" 
+                  label={t('filters.airConditioning')} 
                   value="Air Conditioning"
                   selected={amenities.includes("Air Conditioning")}
                   onToggle={() => toggleAmenity("Air Conditioning")}
@@ -289,7 +291,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
                 
                 <AmenityToggle 
                   icon={<Wifi className="w-5 h-5" />} 
-                  label="High-speed Wifi" 
+                  label={t('filters.highSpeedWifi')} 
                   value="High-speed Wifi"
                   selected={amenities.includes("High-speed Wifi")}
                   onToggle={() => toggleAmenity("High-speed Wifi")}
@@ -297,7 +299,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
                 
                 <AmenityToggle 
                   icon={<SunMedium className="w-5 h-5" />} 
-                  label="Patio / Terrace" 
+                  label={t('filters.patioTerrace')} 
                   value="Patio / Terrace"
                   selected={amenities.includes("Patio / Terrace")}
                   onToggle={() => toggleAmenity("Patio / Terrace")}
@@ -314,13 +316,13 @@ export function FilterModal({ onClose }: FilterModalProps) {
               onClick={clearAll}
               className="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors underline decoration-gray-300 underline-offset-4"
             >
-              Clear all filters
+              {t('filters.clearAllFilters')}
             </button>
             <button 
               onClick={handleApply}
               className="bg-mosque hover:bg-mosque/90 text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-mosque/30 transition-all hover:shadow-mosque/40 flex items-center gap-2 transform active:scale-95"
             >
-              Apply Filters
+              {t('filters.applyFilters')}
               <ArrowRight className="w-4 h-4" />
             </button>
           </footer>

@@ -2,11 +2,13 @@
 
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { useTranslation } from "@/i18n/I18nProvider";
 
 export function SearchFilters() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { t } = useTranslation();
 
   const [location, setLocation] = useState(searchParams.get("location") || "");
   const [type, setType] = useState(searchParams.get("type") || "All");
@@ -60,12 +62,12 @@ export function SearchFilters() {
     <div className="bg-white p-6 rounded-xl shadow-sm border border-mosque/5 sticky top-24">
       <h2 className="text-lg font-semibold text-nordic mb-6 flex items-center gap-2">
         <span className="material-symbols-outlined text-mosque">tune</span>
-        Filter Properties
+        {t('propertiesPage.filterProperties')}
       </h2>
       
       <form onSubmit={handleSearch} className="space-y-6">
         <div className="space-y-2">
-          <label htmlFor="location" className="block text-sm font-medium text-nordic/80">Location</label>
+          <label htmlFor="location" className="block text-sm font-medium text-nordic/80">{t('filters.location')}</label>
           <div className="relative">
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-nordic/40 text-sm">location_on</span>
             <input 
@@ -73,14 +75,14 @@ export function SearchFilters() {
               id="location"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              placeholder="City, neighborhood..."
+              placeholder={t('filters.locationPlaceholder')}
               className="w-full pl-10 pr-4 py-2 border border-nordic/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-mosque/20 focus:border-mosque transition-all"
             />
           </div>
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="type" className="block text-sm font-medium text-nordic/80">Property Type</label>
+          <label htmlFor="type" className="block text-sm font-medium text-nordic/80">{t('filters.propertyType')}</label>
           <div className="relative">
              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-nordic/40 text-sm">home_work</span>
              <select 
@@ -89,9 +91,9 @@ export function SearchFilters() {
                onChange={(e) => setType(e.target.value)}
                className="w-full pl-10 pr-4 py-2 appearance-none border border-nordic/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-mosque/20 focus:border-mosque transition-all bg-white"
              >
-               <option value="All">All Types</option>
-               <option value="Sale">For Sale</option>
-               <option value="Rent">For Rent</option>
+               <option value="All">{t('propertiesPage.allTypes')}</option>
+               <option value="Sale">{t('propertiesPage.forSale')}</option>
+               <option value="Rent">{t('propertiesPage.forRent')}</option>
              </select>
              <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-nordic/40 pointer-events-none text-sm">expand_more</span>
           </div>
@@ -99,7 +101,7 @@ export function SearchFilters() {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label htmlFor="minBeds" className="block text-sm font-medium text-nordic/80">Beds (Min)</label>
+            <label htmlFor="minBeds" className="block text-sm font-medium text-nordic/80">{t('propertiesPage.bedsMin')}</label>
             <div className="relative">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-nordic/40 text-sm">bed</span>
               <select 
@@ -108,7 +110,7 @@ export function SearchFilters() {
                 onChange={(e) => setMinBeds(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 appearance-none border border-nordic/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-mosque/20 focus:border-mosque transition-all bg-white"
               >
-                <option value="">Any</option>
+                <option value="">{t('propertiesPage.any')}</option>
                 <option value="1">1+</option>
                 <option value="2">2+</option>
                 <option value="3">3+</option>
@@ -119,7 +121,7 @@ export function SearchFilters() {
           </div>
           
           <div className="space-y-2">
-            <label htmlFor="minBaths" className="block text-sm font-medium text-nordic/80">Baths (Min)</label>
+            <label htmlFor="minBaths" className="block text-sm font-medium text-nordic/80">{t('propertiesPage.bathsMin')}</label>
             <div className="relative">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-nordic/40 text-sm">shower</span>
               <select 
@@ -128,7 +130,7 @@ export function SearchFilters() {
                 onChange={(e) => setMinBaths(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 appearance-none border border-nordic/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-mosque/20 focus:border-mosque transition-all bg-white"
               >
-                <option value="">Any</option>
+                <option value="">{t('propertiesPage.any')}</option>
                 <option value="1">1+</option>
                 <option value="2">2+</option>
                 <option value="3">3+</option>
@@ -144,7 +146,7 @@ export function SearchFilters() {
             className="w-full bg-mosque hover:bg-mosque/90 text-white py-3 rounded-lg font-medium transition-colors shadow-sm shadow-mosque/20 flex items-center justify-center gap-2"
           >
             <span className="material-symbols-outlined text-sm">search</span>
-            Search Properties
+            {t('propertiesPage.searchProperties')}
           </button>
           
           {(location || type !== "All" || minBeds || minBaths) && (
@@ -153,7 +155,7 @@ export function SearchFilters() {
               onClick={handleClear}
               className="w-full bg-transparent text-nordic/60 hover:text-nordic py-2 rounded-lg font-medium transition-colors text-sm"
             >
-              Clear Filters
+              {t('propertiesPage.clearFilters')}
             </button>
           )}
         </div>

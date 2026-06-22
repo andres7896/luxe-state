@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "@/i18n/I18nProvider";
 
 interface PaginationProps {
   currentPage: number;
@@ -47,6 +50,8 @@ function buildUrl(baseUrl: string, page: number): string {
 }
 
 export function Pagination({ currentPage, totalPages, baseUrl = "" }: PaginationProps) {
+  const { t } = useTranslation();
+
   if (totalPages <= 1) return null;
 
   const pageNumbers = getPageNumbers(currentPage, totalPages);
@@ -63,15 +68,15 @@ export function Pagination({ currentPage, totalPages, baseUrl = "" }: Pagination
         <Link
           href={buildUrl(baseUrl, currentPage - 1)}
           className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-nordic-dark hover:bg-mosque/10 hover:text-mosque transition-all border border-nordic-dark/10 hover:border-mosque/30"
-          aria-label="Previous page"
+          aria-label={t('pagination.previousPage')}
         >
           <ChevronLeft className="w-4 h-4" />
-          <span className="hidden sm:inline">Prev</span>
+          <span className="hidden sm:inline">{t('pagination.prev')}</span>
         </Link>
       ) : (
         <span className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-nordic-dark/30 border border-nordic-dark/5 cursor-not-allowed select-none">
           <ChevronLeft className="w-4 h-4" />
-          <span className="hidden sm:inline">Prev</span>
+          <span className="hidden sm:inline">{t('pagination.prev')}</span>
         </span>
       )}
 
@@ -89,7 +94,7 @@ export function Pagination({ currentPage, totalPages, baseUrl = "" }: Pagination
             <Link
               key={page}
               href={buildUrl(baseUrl, page as number)}
-              aria-label={`Page ${page}`}
+              aria-label={`${t('pagination.page')} ${page}`}
               aria-current={page === currentPage ? "page" : undefined}
               className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition-all
                 ${
@@ -109,14 +114,14 @@ export function Pagination({ currentPage, totalPages, baseUrl = "" }: Pagination
         <Link
           href={buildUrl(baseUrl, currentPage + 1)}
           className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-nordic-dark hover:bg-mosque/10 hover:text-mosque transition-all border border-nordic-dark/10 hover:border-mosque/30"
-          aria-label="Next page"
+          aria-label={t('pagination.nextPage')}
         >
-          <span className="hidden sm:inline">Next</span>
+          <span className="hidden sm:inline">{t('pagination.next')}</span>
           <ChevronRight className="w-4 h-4" />
         </Link>
       ) : (
         <span className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-nordic-dark/30 border border-nordic-dark/5 cursor-not-allowed select-none">
-          <span className="hidden sm:inline">Next</span>
+          <span className="hidden sm:inline">{t('pagination.next')}</span>
           <ChevronRight className="w-4 h-4" />
         </span>
       )}

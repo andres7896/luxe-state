@@ -5,6 +5,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { FeaturedCard } from "@/components/shared/FeaturedCard";
 import type { Property } from "@/lib/supabase/types";
 import { useRef } from "react";
+import { useTranslation } from "@/i18n/I18nProvider";
 
 interface FeaturedCollectionsProps {
   properties: Property[];
@@ -12,6 +13,7 @@ interface FeaturedCollectionsProps {
 
 export function FeaturedCollections({ properties }: FeaturedCollectionsProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -29,17 +31,17 @@ export function FeaturedCollections({ properties }: FeaturedCollectionsProps) {
       <section className="mb-16">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
-            <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+            <h2 className="text-2xl font-light text-nordic-dark">{t('featured.title')}</h2>
+            <p className="text-nordic-muted mt-1 text-sm">{t('featured.subtitle')}</p>
           </div>
         </div>
         <div className="flex flex-col items-center justify-center p-12 bg-white rounded-2xl border border-nordic-dark/5 shadow-soft text-center">
           <div className="w-16 h-16 bg-nordic-dark/5 rounded-full flex items-center justify-center mb-4">
             <Home className="w-8 h-8 text-nordic-muted" />
           </div>
-          <h3 className="text-lg font-medium text-nordic-dark">No hay propiedades destacadas</h3>
+          <h3 className="text-lg font-medium text-nordic-dark">{t('featured.noFeaturedTitle')}</h3>
           <p className="text-nordic-muted max-w-sm mt-2">
-            En este momento no contamos con propiedades destacadas para mostrar. Por favor, vuelve a revisar más tarde.
+            {t('featured.noFeaturedDescription')}
           </p>
         </div>
       </section>
@@ -50,8 +52,8 @@ export function FeaturedCollections({ properties }: FeaturedCollectionsProps) {
     <section className="mb-16">
       <div className="flex items-end justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
-          <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+          <h2 className="text-2xl font-light text-nordic-dark">{t('featured.title')}</h2>
+          <p className="text-nordic-muted mt-1 text-sm">{t('featured.subtitle')}</p>
         </div>
         <div className="flex items-center gap-4">
           <div className="hidden sm:flex items-center gap-2">
@@ -72,7 +74,7 @@ export function FeaturedCollections({ properties }: FeaturedCollectionsProps) {
             href="#"
             className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity ml-4"
           >
-            View all <ArrowRight className="w-4 h-4" />
+            {t('featured.viewAll')} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
