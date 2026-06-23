@@ -1,12 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, Bell } from "lucide-react";
+import { Building2, Bell, User as UserIcon } from "lucide-react";
 import { useTranslation } from "@/i18n/I18nProvider";
 import { LanguageSelector } from "./LanguageSelector";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { User } from "@supabase/supabase-js";
 
 export function Navbar() {
   const { t } = useTranslation();
+  const [user, setUser] = useState<User | null>(null);
+  const supabase = createClient();
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data: { user } }) => setUser(user));
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setUser(session?.user ?? null);
+      }
+    );
+
+    return () => subscription.unsubscribe();
+  }, [supabase]);
 
   return (
     <nav className="sticky top-0 z-50 bg-background-light/95 backdrop-blur-md border-b border-nordic-dark/10">
@@ -42,16 +59,27 @@ export function Navbar() {
               <Bell className="w-6 h-6" />
               <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light"></span>
             </button>
-            <button className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 ml-2 cursor-pointer">
-              <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all">
-                {/* Using a placeholder image similar to the HTML */}
-                <img
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                />
+            {user ? (
+              <button className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 ml-2 cursor-pointer">
+                <div className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all">
+                  {user.user_metadata?.avatar_url ? (
+                    <img
+                      alt="Profile"
+                      className="w-full h-full object-cover"
+                      src={user.user_metadata.avatar_url}
+                    />
+                  ) : (
+                    <UserIcon className="w-5 h-5 text-nordic-dark/70" />
+                  )}
+                </div>
+              </button>
+            ) : (
+              <div className="pl-4 border-l border-nordic-dark/10 ml-2">
+                <Link href="/login" className="px-4 py-2 text-sm font-medium text-white bg-mosque rounded-lg hover:opacity-90 transition-opacity">
+                  Login
+                </Link>
               </div>
-            </button>
+            )}
           </div>
         </div>
       </div>
