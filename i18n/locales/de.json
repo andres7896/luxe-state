@@ -3,7 +3,20 @@
     "buy": "Kaufen",
     "rent": "Mieten",
     "sell": "Verkaufen",
-    "savedHomes": "Gespeichert"
+    "savedHomes": "Gespeichert",
+    "login": "Anmelden",
+    "logout": "Abmelden"
+  },
+  "login": {
+    "welcome": "Willkommen bei LuxeEstate",
+    "subtitle": "Entsperren Sie exklusive Immobilien weltweit.",
+    "continueGoogle": "Weiter mit Google",
+    "continueGithub": "Weiter mit GitHub",
+    "noAccount": "Haben Sie noch kein Konto?",
+    "signup": "Registrieren",
+    "privacy": "Datenschutzrichtlinie",
+    "terms": "Nutzungsbedingungen",
+    "help": "Hilfezentrum"
   },
   "hero": {
     "findYour": "Finde dein",

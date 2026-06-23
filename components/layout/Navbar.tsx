@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, Bell, User as UserIcon } from "lucide-react";
+import { Building2, Bell, User as UserIcon, LogOut } from "lucide-react";
 import { useTranslation } from "@/i18n/I18nProvider";
 import { LanguageSelector } from "./LanguageSelector";
 import { useEffect, useState } from "react";
@@ -12,6 +12,11 @@ export function Navbar() {
   const { t } = useTranslation();
   const [user, setUser] = useState<User | null>(null);
   const supabase = createClient();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    setUser(null);
+  };
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => setUser(user));
@@ -60,23 +65,32 @@ export function Navbar() {
               <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light"></span>
             </button>
             {user ? (
-              <button className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 ml-2 cursor-pointer">
-                <div className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all">
-                  {user.user_metadata?.avatar_url ? (
-                    <img
-                      alt="Profile"
-                      className="w-full h-full object-cover"
-                      src={user.user_metadata.avatar_url}
-                    />
-                  ) : (
-                    <UserIcon className="w-5 h-5 text-nordic-dark/70" />
-                  )}
-                </div>
-              </button>
+              <div className="flex items-center pl-2 border-l border-nordic-dark/10 ml-2">
+                <button className="flex items-center gap-2 cursor-pointer mr-3">
+                  <div className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all">
+                    {user.user_metadata?.avatar_url ? (
+                      <img
+                        alt="Profile"
+                        className="w-full h-full object-cover"
+                        src={user.user_metadata.avatar_url}
+                      />
+                    ) : (
+                      <UserIcon className="w-5 h-5 text-nordic-dark/70" />
+                    )}
+                  </div>
+                </button>
+                <button
+                  onClick={handleLogout}
+                  className="text-nordic-dark/70 hover:text-red-500 cursor-pointer transition-colors"
+                  title={t('navbar.logout')}
+                >
+                  <LogOut className="w-5 h-5" />
+                </button>
+              </div>
             ) : (
               <div className="pl-4 border-l border-nordic-dark/10 ml-2">
                 <Link href="/login" className="px-4 py-2 text-sm font-medium text-white bg-mosque rounded-lg hover:opacity-90 transition-opacity">
-                  Login
+                  {t('navbar.login')}
                 </Link>
               </div>
             )}

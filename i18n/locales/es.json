@@ -3,7 +3,20 @@
     "buy": "Comprar",
     "rent": "Alquilar",
     "sell": "Vender",
-    "savedHomes": "Favoritos"
+    "savedHomes": "Favoritos",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión"
+  },
+  "login": {
+    "welcome": "Bienvenido a LuxeEstate",
+    "subtitle": "Desbloquea propiedades exclusivas en todo el mundo.",
+    "continueGoogle": "Continuar con Google",
+    "continueGithub": "Continuar con GitHub",
+    "noAccount": "¿No tienes una cuenta?",
+    "signup": "Regístrate",
+    "privacy": "Política de Privacidad",
+    "terms": "Términos de Servicio",
+    "help": "Centro de Ayuda"
   },
   "hero": {
     "findYour": "Encuentra tu",
