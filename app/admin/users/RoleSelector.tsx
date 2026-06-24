@@ -19,11 +19,11 @@ export default function RoleSelector({ userId, currentRole }: { userId: string, 
   }, []);
 
   const roles = [
-    { value: 'admin', label: 'Administrator', icon: 'shield', color: 'text-[#006655]', bg: 'bg-[#006655]/10' },
-    { value: 'broker', label: 'Broker', icon: 'business_center', color: 'text-blue-600', bg: 'bg-blue-100' },
-    { value: 'agent', label: 'Agent', icon: 'support_agent', color: 'text-gray-600', bg: 'bg-gray-100' },
-    { value: 'viewer', label: 'Viewer', icon: 'visibility', color: 'text-gray-500', bg: 'bg-gray-100' },
-    { value: 'user', label: 'User', icon: 'person', color: 'text-gray-500', bg: 'bg-gray-100' },
+    { value: 'admin', label: 'Administrator', icon: 'shield' },
+    { value: 'broker', label: 'Broker', icon: 'business_center' },
+    { value: 'agent', label: 'Agent', icon: 'support_agent' },
+    { value: 'viewer', label: 'Viewer', icon: 'visibility' },
+    { value: 'user', label: 'User', icon: 'person' },
   ];
 
   const handleRoleChange = async (newRole: string) => {
@@ -35,12 +35,18 @@ export default function RoleSelector({ userId, currentRole }: { userId: string, 
     setIsPending(false);
   };
 
+  const isAdmin = currentRole === 'admin';
+
   return (
     <div className="relative" ref={menuRef}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
         disabled={isPending}
-        className="inline-flex items-center px-4 py-2 border border-gray-200 bg-white shadow-sm text-xs font-medium rounded-lg text-[#19322F] hover:bg-gray-50 focus:outline-none transition-colors w-full md:w-auto justify-center disabled:opacity-50"
+        className={
+          isAdmin
+            ? "inline-flex items-center px-4 py-2 bg-[#006655] text-white shadow-md text-xs font-medium rounded-lg hover:bg-[#004d40] focus:outline-none transition-colors w-full md:w-auto justify-center disabled:opacity-50 cursor-pointer"
+            : "inline-flex items-center px-4 py-2 border border-gray-200 bg-transparent text-xs font-medium rounded-lg text-[#19322F]/70 hover:border-[#19322F] hover:text-[#19322F] focus:outline-none transition-colors w-full md:w-auto justify-center group-hover:bg-white group-hover:shadow-sm disabled:opacity-50 cursor-pointer"
+        }
       >
         {isPending ? "Updating..." : "Change Role"}
         <span className="material-icons text-[16px] ml-2">
@@ -49,22 +55,45 @@ export default function RoleSelector({ userId, currentRole }: { userId: string, 
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-48 rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden z-50 origin-top-right">
+        <div className={`absolute top-full right-0 mt-2 w-48 rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden z-50 origin-top-right animate-fade-in-down ${isAdmin ? 'bg-[#006655]' : 'bg-white'}`}>
           <div className="py-1">
-            {roles.map((r) => (
-              <button
-                key={r.value}
-                onClick={() => handleRoleChange(r.value)}
-                className={`group w-full flex items-center px-4 py-3 text-xs ${
-                  currentRole === r.value ? 'bg-gray-50 font-bold text-[#19322F]' : 'text-gray-700 hover:bg-gray-50'
-                } transition-colors`}
-              >
-                <span className={`material-icons text-sm mr-3 ${currentRole === r.value ? r.color : 'text-gray-400'}`}>
-                  {r.icon}
-                </span>
-                {r.label}
-              </button>
-            ))}
+            {roles.map((r) => {
+              const isActive = currentRole === r.value;
+              
+              if (isAdmin) {
+                // Dark dropdown style
+                return (
+                  <button
+                    key={r.value}
+                    onClick={() => handleRoleChange(r.value)}
+                    className={`group w-full flex items-center px-4 py-3 text-xs transition-colors cursor-pointer ${
+                      isActive ? 'bg-white/10 text-white font-medium' : 'text-white/70 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span className={`material-icons text-sm mr-3 ${isActive ? 'text-white' : 'text-white/50 group-hover:text-white'}`}>
+                      {r.icon}
+                    </span>
+                    {r.label}
+                  </button>
+                );
+              } else {
+                // Light dropdown style
+                return (
+                  <button
+                    key={r.value}
+                    onClick={() => handleRoleChange(r.value)}
+                    className={`group w-full flex items-center px-4 py-3 text-xs transition-colors cursor-pointer ${
+                      isActive ? 'bg-gray-50 text-[#19322F] font-bold' : 'text-gray-700 hover:bg-gray-50'
+                    }`}
+                  >
+                    <span className={`material-icons text-sm mr-3 ${isActive ? 'text-[#006655]' : 'text-gray-400 group-hover:text-[#19322F]'}`}>
+                      {r.icon}
+                    </span>
+                    {r.label}
+                  </button>
+                );
+              }
+            })}
           </div>
         </div>
       )}

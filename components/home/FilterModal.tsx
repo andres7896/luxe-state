@@ -2,7 +2,7 @@
 
 import { X, MapPin, ChevronDown, Minus, Plus, Waves, Dumbbell, CarFront, Snowflake, Wifi, SunMedium, ArrowRight } from "lucide-react";
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useTranslation } from "@/i18n/I18nProvider";
 
 interface FilterModalProps {
@@ -12,6 +12,7 @@ interface FilterModalProps {
 export function FilterModal({ onClose }: FilterModalProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const { t } = useTranslation();
 
   // Initialize state from URL if present
@@ -49,7 +50,7 @@ export function FilterModal({ onClose }: FilterModalProps) {
     // reset to page 1 on new filter
     params.set("page", "1");
 
-    router.push(`/?${params.toString()}`);
+    router.push(`${pathname}?${params.toString()}`);
     onClose();
   };
 
