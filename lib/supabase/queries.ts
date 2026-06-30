@@ -40,6 +40,7 @@ export async function getProperties(
   let query = supabase
     .from("properties")
     .select("*", { count: "exact" })
+    .is("deleted_at", null)
     .order("created_at", { ascending: false });
 
   if (typeof featured === "boolean") {
@@ -106,6 +107,7 @@ export async function getFeaturedProperties(): Promise<Property[]> {
     .from("properties")
     .select("*")
     .eq("is_featured", true)
+    .is("deleted_at", null)
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -135,6 +137,7 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
       )
     `)
     .eq("slug", slug)
+    .is("deleted_at", null)
     .single() as any;
 
   if (error) {

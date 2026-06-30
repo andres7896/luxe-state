@@ -3,6 +3,9 @@ import { NavbarTools } from "@/components/home/NavbarTools";
 import { FeaturedCollections } from "@/components/home/FeaturedCollections";
 import { NewInMarket } from "@/components/home/NewInMarket";
 import { getProperties, getFeaturedProperties } from "@/lib/supabase/queries";
+import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
+import { Settings } from "lucide-react";
 
 interface HomeProps {
   searchParams: Promise<{ [key: string]: string | undefined }>;
@@ -39,6 +42,22 @@ export default async function Home({ searchParams }: HomeProps) {
 
   const hasFilters = Boolean(location || style || minPrice || maxPrice || beds || baths || amenities);
 
+  // Check admin role
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  let isAdmin = false;
+  if (userData?.user) {
+    const { data } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userData.user.id)
+      .single();
+    const roleData = data as { role: string } | null;
+    if (roleData?.role === "admin") {
+      isAdmin = true;
+    }
+  }
+
   return (
     <>
       <Navbar />
@@ -52,6 +71,16 @@ export default async function Home({ searchParams }: HomeProps) {
           totalCount={totalCount}
         />
       </main>
+
+      {isAdmin && (
+        <Link 
+          href="/admin/properties" 
+          className="fixed bottom-6 right-6 bg-[#19322F] text-[#D9ECC8] p-4 rounded-full shadow-lg hover:bg-[#006655] hover:text-white transition-all z-50 flex items-center justify-center gap-2 font-sf-pro text-sm font-medium"
+        >
+          <Settings className="w-5 h-5" />
+          <span className="hidden md:inline">Panel Administrativo</span>
+        </Link>
+      )}
     </>
   );
 }

@@ -5,6 +5,7 @@ import "./globals.css";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { I18nProvider } from "@/i18n/I18nProvider";
+import { Toaster } from "react-hot-toast";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -39,6 +40,7 @@ export default async function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
       </head>
       <body className="min-h-full flex flex-col selection:bg-mosque selection:text-white">
+        <Toaster position="top-right" />
         <I18nProvider locale={locale} dictionary={dictionary}>
           {children}
         </I18nProvider>
